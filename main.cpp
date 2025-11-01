@@ -1,8 +1,9 @@
 #include <iostream>
 
 int** make(int r,int c);
-void output(const int *const *mtx);
+void output(const int *const *mtx, int r, int c);
 void rm(int **mtx, int r);
+void input(int ** mtx, int r, int c);
 
 int main()
 {
@@ -20,7 +21,11 @@ int main()
     rm(mtx, cols);
     return 2;
 }
-  output(mtx);
+  input (mtx, rows, cols);
+  if(std::cin.fail()){
+    return 1;
+  }
+  output(const int *const *mtx, int rows, int cols);
   rm(mtx, cols);
 
 }
@@ -45,6 +50,19 @@ void rm(int ** mtx, int r)
   }
   delete[] mtx;
 }
-void output(const int *const *mtx)
+void output(const int *const *mtx, int r, int c)
 {
+  for(size_t i=0; i<r; i++){
+    for(size_t j=0; j<c; ++j){
+      std::cout<<mtx[i][j]<<"\n";
+    }
+  }
+}
+void input(int ** mtx, int r, int c)
+{
+  for(size_t i=0; i<r; i++){
+    for(size_t j=0; j<c; ++j){
+      std::cin>>mtx[i][j];
+    }
+  }
 }
