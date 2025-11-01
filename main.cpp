@@ -1,0 +1,5 @@
+#inclide <iostream>
+int main
+{
+  
+}
