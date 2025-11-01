@@ -1,7 +1,7 @@
 #include <iostream>
 
 int** make(int r,int c);
-void output(const int *const *mtx, int r, int c);
+void output(const int *const *mtx, int rows, int cols);
 void rm(int **mtx, int r);
 void input(int ** mtx, int r, int c);
 
@@ -25,7 +25,7 @@ int main()
   if(std::cin.fail()){
     return 1;
   }
-  output(const int *const *mtx, int rows, int cols);
+  output(mtx, rows, cols);
   rm(mtx, cols);
 
 }
@@ -54,8 +54,9 @@ void output(const int *const *mtx, int r, int c)
 {
   for(size_t i=0; i<r; i++){
     for(size_t j=0; j<c; ++j){
-      std::cout<<mtx[i][j]<<"\n";
+      std::cout<<mtx[i][j];
     }
+    std::cout<<"\n";
   }
 }
 void input(int ** mtx, int r, int c)
